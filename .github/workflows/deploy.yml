@@ -20,7 +20,10 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Pinned: Gemfile.lock compiles nokogiri, google-protobuf and eventmachine from source,
+    # which fails with Ubuntu 26.04's toolchain (ubuntu-latest since late 2026). Moving to
+    # ubuntu-latest needs a `bundle update` to versions that ship prebuilt Linux binaries.
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

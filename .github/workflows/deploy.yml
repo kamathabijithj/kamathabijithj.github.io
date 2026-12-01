@@ -29,7 +29,8 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2.2"
+          # A series, not an exact patch: newer runner images only ship the latest patch of each series.
+          ruby-version: "3.2"
           bundler-cache: true # caches installed gems between runs
 
       - name: Build

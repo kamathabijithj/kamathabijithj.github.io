@@ -218,22 +218,45 @@
     {% assign sameaslinks = sameaslinks | split: '' %}
   {% endif %}
 
-  <script type="application/ld+json">
-    {
-        "author":
-        {
-            "@type": "Person",
-            "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks }},
-        {% endif %}
-        "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}",
-        "@context": "https://schema.org"
-    }
-  </script>
+  {% capture full_name %}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{% endcapture %}
+  {% assign ld_description = page.description | default: site.description | strip %}
+  {% assign ld_url = page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' %}
+  {% if page.url == '/' %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": {{ ld_url | jsonify }},
+        "mainEntity": {
+          "@type": "Person",
+          "name": {{ full_name | jsonify }},
+          "url": {{ ld_url | jsonify }},
+          {% if page.profile_image %}"image": {{ page.profile_image | prepend: '/assets/img/' | absolute_url | jsonify }},{% endif %}
+          "jobTitle": "Postdoctoral Researcher",
+          "affiliation": [
+            { "@type": "Organization", "name": "École Polytechnique Fédérale de Lausanne (EPFL)", "url": "https://www.epfl.ch" },
+            { "@type": "Organization", "name": "CIBM Center for Biomedical Imaging", "url": "https://cibm.ch" }
+          ],
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Indian Institute of Science", "url": "https://iisc.ac.in" },
+            { "@type": "CollegeOrUniversity", "name": "National Institute of Technology Karnataka", "url": "https://www.nitk.ac.in" }
+          ],
+          "knowsAbout": ["Inverse problems", "Biomedical imaging", "Magnetic resonance imaging", "Image reconstruction", "Optimisation", "Deep learning", "Sampling theory", "Signal processing"],
+          {% if sameaslinks != blank %}"sameAs": {{ sameaslinks | jsonify }},{% endif %}
+          "description": {{ ld_description | jsonify }}
+        }
+      }
+    </script>
+  {% else %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebPage{% endif %}",
+        "url": {{ ld_url | jsonify }},
+        "headline": {{ page.title | default: full_name | jsonify }},
+        "description": {{ ld_description | jsonify }},
+        "author": { "@type": "Person", "name": {{ full_name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+      }
+    </script>
+  {% endif %}
 {% endif %}

@@ -2,13 +2,16 @@
 layout: about
 title: about
 permalink: /
-subtitle: Signal processing · Computational imaging
+# Homepage hero (the rest of the page is assembled in _layouts/about.liquid)
+subtitle: Inverse problems · Biomedical imaging
+role: Postdoctoral researcher at EPFL
+affiliations:
+  - name: Biomedical Imaging Group
+    url: https://bigwww.epfl.ch/
+  - name: CIBM
+    url: https://cibm.ch
+location: Lausanne, Switzerland
 profile_image: Abijith.jpg
-
-news: true # includes a list of news items
-latest_posts: true # includes a list of the newest posts
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: false # includes social icons at the bottom of the page
 ---
 
 I am a postdoctoral researcher in the [Biomedical Imaging Group at EPFL](https://bigwww.epfl.ch/) and the [CIBM Center for Biomedical Imaging](https://cibm.ch), working with [Prof. Michaël Unser](https://bigwww.epfl.ch/unser/). My research develops mathematical and computational methods for acquiring and reconstructing signals beyond conventional sensing limits.

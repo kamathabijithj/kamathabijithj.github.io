@@ -1,83 +1,264 @@
 ---
-layout: default
 ---
+{%- comment -%}
+  Single-page homepage. Standalone on purpose: it does not extend default.liquid, so it ships
+  without Bootstrap, MDB, jQuery or icon fonts. Styles live in assets/css/home.scss.
 
-<div class="post">
-  <article class="academic-home">
-    <header id="top" class="academic-hero">
-      <div class="academic-hero-copy">
-        <p class="academic-kicker">{{ page.subtitle }}</p>
-        <h1 class="academic-name">{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}</h1>
-        <p class="academic-role">Postdoctoral researcher at EPFL</p>
-        <p class="academic-affiliation">
-          <a href="https://bigwww.epfl.ch/" target="_blank" rel="noopener">Biomedical Imaging Group</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://cibm.ch" target="_blank" rel="noopener">CIBM</a>
-          <span aria-hidden="true">/</span>
-          Lausanne, Switzerland
-        </p>
-        <nav class="academic-actions" aria-label="Academic profiles and contact">
-          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
-          <a href="https://orcid.org/{{ site.orcid_id }}" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a>
-          <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}">CV <span aria-hidden="true">↓</span></a>
-          <a href="mailto:{{ site.email | encode_email }}">Email</a>
+  Sections and their data:
+    about         → _pages/about.md (front matter + body)
+    news          → _news/ (first site.announcements.limit items, the rest behind "Earlier news")
+    publications  → _bibliography/papers.bib via jekyll-scholar; one entry = _layouts/bib.liquid
+    teaching      → _data/teaching.yml (entries with `hide: true` are skipped)
+    talks         → _data/talks.yml
+    cv            → assets/json/resume.json (work, education, awards, and the custom `service` list)
+    contact       → _config.yml (contact_note, email)
+{%- endcomment -%}
+{%- capture full_name -%}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{%- endcapture -%}
+{%- capture cv_url -%}{{ '/assets/pdf/cv.pdf' | relative_url }}{%- endcapture -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.liquid %}
+    {% if site.icon.size <= 4 %}
+      <link
+        rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+    {% endif %}
+    <link rel="preload" href="{{ '/assets/fonts/cmu-bright/cmu-bright-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url | bust_css_cache }}">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ full_name }}" href="{{ '/feed.xml' | relative_url }}">
+    {% include scripts/analytics.liquid %}
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top">{{ full_name }}</a>
+        <nav aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#talks">Talks</a>
+          <a href="#cv">CV</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
-
-      {% if page.profile_image %}
-        <div class="academic-portrait">
-          {% assign profile_image_path = page.profile_image | prepend: 'assets/img/' %}
-          {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes="(min-width: 768px) 280px, 62vw" alt="Portrait of Abijith J. Kamath" cache_bust=true %}
-        </div>
-      {% endif %}
     </header>
 
-    <section id="about" class="academic-introduction" aria-labelledby="about-heading">
-      <div class="academic-section-index">
-        <h2 id="about-heading">Profile</h2>
-      </div>
-      <div class="academic-prose">{{ content }}</div>
-    </section>
-
-    {% if page.news and site.announcements.enabled %}
-      <section id="news" class="page-section">
-        <div class="section-header">
-          <div class="academic-section-index"><h2 class="section-label">News</h2></div>
-          <a class="section-more-link" href="{{ '/news/' | relative_url }}">all news →</a>
-        </div>
-        {% include news.liquid limit=true %}
-      </section>
-    {% endif %}
-
-    {% if page.selected_papers %}
-      <section id="research" class="page-section">
-        <div class="section-header">
-          <div class="academic-section-index"><h2 class="section-label">Selected work</h2></div>
-          <a class="section-more-link" href="{{ '/publications/' | relative_url }}">all publications →</a>
-        </div>
-        {% include selected_papers.liquid %}
-      </section>
-    {% endif %}
-
-    {% if site.latest_posts.enabled %}
-      <section class="page-section">
-        <div class="section-header">
-          <h2 class="section-label">Posts</h2>
-          <a class="section-more-link" href="{{ '/blog/' | relative_url }}">all posts →</a>
-        </div>
-        {% include latest_posts.liquid %}
-      </section>
-    {% endif %}
-
-    <section id="contact" class="page-section">
-      <div class="academic-section-index"><h2 class="section-label contact-section-label">Contact</h2></div>
-      <div class="contact-grid">
-        <p class="contact-address">{{ site.contact_note }}</p>
+    <main class="wrap" id="top">
+      <header class="hero">
         <div>
-          <p class="contact-email"><a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a></p>
-          <div class="contact-social">{% include social.liquid %}</div>
+          {% if page.subtitle %}<p class="kicker">{{ page.subtitle }}</p>{% endif %}
+          <h1>{{ full_name }}</h1>
+          {% if page.role %}<p class="role">{{ page.role }}</p>{% endif %}
+          <p class="org">
+            {%- for org in page.affiliations -%}
+              <a href="{{ org.url }}">{{ org.name }}</a> /
+            {% endfor -%}
+            {{ page.location }}
+          </p>
+          <nav class="actions" aria-label="Profiles and contact">
+            {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
+            {% if site.orcid_id %}<a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>{% endif %}
+            {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+            {% if site.x_username %}<a href="https://x.com/{{ site.x_username }}">X</a>{% endif %}
+            <a href="{{ cv_url }}">CV (PDF)</a>
+            <a href="mailto:{{ site.email | encode_email }}">Email</a>
+          </nav>
         </div>
-      </div>
-    </section>
-  </article>
-</div>
+        {% if page.profile_image %}
+          {%- comment -%}
+            Pre-sized copies are committed next to the original (no image processing at build time):
+            <name>-480.webp, <name>-800.webp, <name>-800.jpg. See CLAUDE.md to regenerate them.
+          {%- endcomment -%}
+          {% assign portrait = page.profile_image | split: '.' | first | prepend: '/assets/img/' %}
+          <div class="portrait">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="{{ portrait | append: '-480.webp' | relative_url }} 480w, {{ portrait | append: '-800.webp' | relative_url }} 800w" sizes="(min-width: 761px) 168px, 200px">
+                <img src="{{ portrait | append: '-800.jpg' | relative_url }}" width="800" height="1000" alt="Portrait of {{ full_name }}" fetchpriority="high">
+              </picture>
+            </figure>
+          </div>
+        {% endif %}
+      </header>
+
+      <section id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <div class="prose">{{ content }}</div>
+      </section>
+
+      {% assign news = site.news | reverse %}
+      {% if news.size > 0 %}
+        {% assign news_shown = site.announcements.limit | default: 5 %}
+        {% assign news_rest = news.size | minus: news_shown %}
+        <section id="news" aria-labelledby="news-h">
+          <h2 id="news-h">News</h2>
+          <div>
+            <ul class="rows">
+              {% for item in news limit: news_shown %}
+                <li>
+                  <span class="date">{{ item.date | date: '%b %Y' }}</span>
+                  <span class="txt">{% if item.inline %}{{ item.content | remove: '<p>' | remove: '</p>' | strip }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</span>
+                </li>
+              {% endfor %}
+            </ul>
+            {% if news_rest > 0 %}
+              <details class="more">
+                <summary>Earlier news ({{ news_rest }})</summary>
+                <ul class="rows">
+                  {% for item in news offset: news_shown %}
+                    <li>
+                      <span class="date">{{ item.date | date: '%b %Y' }}</span>
+                      <span class="txt">{% if item.inline %}{{ item.content | remove: '<p>' | remove: '</p>' | strip }}{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section id="publications" aria-labelledby="publications-h">
+        <h2 id="publications-h">Publications</h2>
+        <div class="pubs">{% bibliography %}</div>
+      </section>
+
+      {% assign courses = site.data.teaching | where_exp: 'course', 'course.hide != true' %}
+      {% if courses.size > 0 %}
+        <section id="teaching" aria-labelledby="teaching-h">
+          <h2 id="teaching-h">Teaching</h2>
+          <ul class="rows">
+            {% for course in courses %}
+              {% assign code = course.title | split: ' ' | first %}
+              {% assign name = course.title | remove_first: code | strip %}
+              <li>
+                <span class="date">{{ course.semester | replace: ' -- ', '–' | replace: ' - ', '–' }}</span>
+                <div>
+                  <div class="t">{% if course.permalink %}<a href="{{ course.permalink }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</div>
+                  <div class="m">{{ code }}{% if course.institution %} · {{ course.institution }}{% endif %}</div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if site.data.talks.size > 0 %}
+        <section id="talks" aria-labelledby="talks-h">
+          <h2 id="talks-h">Talks</h2>
+          <ul class="rows">
+            {% assign talks = site.data.talks %}
+            {% for talk in talks %}
+              <li>
+                <span class="date">{{ talk.date | date: '%b %Y' }}</span>
+                <div>
+                  <div class="t">{{ talk.title }}</div>
+                  <div class="m">
+                    {{ talk.event }}
+                    {%- if talk.slides %} · <a href="{{ talk.slides | relative_url }}">Slides</a>{% endif %}
+                    {%- if talk.poster %} · <a href="{{ talk.poster | relative_url }}">Poster</a>{% endif %}
+                  </div>
+                  {% if talk.with %}<div class="x">with {{ talk.with }}</div>{% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% assign resume = site.data.resume %}
+      <section id="cv" aria-labelledby="cv-h">
+        <h2 id="cv-h">CV</h2>
+        <div>
+          {% if resume.work.size > 0 %}
+            <h3 class="sub">Experience</h3>
+            <ul class="rows">
+              {% assign work = resume.work | sort: 'startDate' | reverse %}
+              {% for job in work %}
+                {% assign start = job.startDate | split: '-' | first %}
+                {% assign end = job.endDate | split: '-' | first | downcase %}
+                <li>
+                  <span class="date">{% if end == blank or end == 'present' %}{{ start }}–{% elsif end == start %}{{ start }}{% else %}{{ start }}–{{ end }}{% endif %}</span>
+                  <div>
+                    <div class="t">{{ job.position }}</div>
+                    <div class="m">{{ job.name }}</div>
+                    {% if job.summary %}<div class="x">{{ job.summary }}</div>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if resume.education.size > 0 %}
+            <h3 class="sub">Education</h3>
+            <ul class="rows">
+              {% assign education = resume.education | sort: 'startDate' | reverse %}
+              {% for degree in education %}
+                {% assign start = degree.startDate | split: '-' | first %}
+                {% assign end = degree.endDate | split: '-' | first | downcase %}
+                <li>
+                  <span class="date">{% if end == blank or end == 'present' %}{{ start }}–{% else %}{{ start }}–{{ end }}{% endif %}</span>
+                  <div>
+                    <div class="t">{{ degree.studyType }}{% if degree.area %}, {{ degree.area }}{% endif %}</div>
+                    <div class="m">{{ degree.institution }}</div>
+                    {% for line in degree.courses %}<div class="x">{{ line }}</div>{% endfor %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if resume.awards.size > 0 %}
+            <h3 class="sub">Awards</h3>
+            <ul class="rows">
+              {% assign awards = resume.awards %}
+              {% for award in awards %}
+                <li>
+                  <span class="date">{{ award.date | split: '-' | first }}</span>
+                  <div>
+                    <div class="t">{{ award.title }}</div>
+                    <div class="m">{{ award.awarder }}</div>
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if resume.service.size > 0 %}
+            <h3 class="sub">Service</h3>
+            <ul class="rows">
+              {% for item in resume.service %}
+                <li>
+                  <span class="date">{{ item.date }}</span>
+                  <div>
+                    <div class="t">{{ item.title }}</div>
+                    {% if item.detail != blank %}<div class="m">{{ item.detail }}</div>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <div class="actions"><a href="{{ cv_url }}">Full CV (PDF) ↓</a></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <div>
+          <p>{{ site.contact_note | strip }}</p>
+          <p class="mail"><a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a></p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        © {{ site.time | date: '%Y' }}
+        {{ full_name }} · Last updated {{ site.time | date: '%B %-d, %Y' }}
+      </footer>
+    </main>
+  </body>
+</html>

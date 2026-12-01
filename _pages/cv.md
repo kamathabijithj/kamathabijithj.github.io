@@ -1,8 +1,6 @@
 ---
-layout: cv
+# Merged into the single-page homepage; this URL now redirects to its section.
 permalink: /cv/
-title: Curriculum vitae
-nav: true
-nav_order: 5
-cv_pdf: cv.pdf
+redirect_to: /#cv
+sitemap: false
 ---

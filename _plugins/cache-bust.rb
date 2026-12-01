@@ -42,8 +42,14 @@ module Jekyll
             CacheDigester.new(file_name: file_name, directory: nil).digest!
         end
 
+        # Hash the stylesheet's Sass source plus every partial in _sass/, so the query string
+        # changes whenever any style changes. (Previously this hashed 'assets/_sass', which does
+        # not exist, so the hash never changed.)
         def bust_css_cache(file_name)
-            CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+            source = file_name.slice((file_name.index('assets/')..-1)).split('?').first.sub(/\.css\z/, '.scss')
+            files = Dir[File.join('_sass', '**', '*')].reject { |f| File.directory?(f) }.sort
+            files << source if File.exist?(source)
+            [file_name, '?', Digest::MD5.hexdigest(files.map { |f| File.read(f) }.join)].join
         end
     end
 end

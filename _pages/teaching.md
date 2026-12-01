@@ -1,10 +1,6 @@
 ---
-layout: page
+# Merged into the single-page homepage; this URL now redirects to its section.
 permalink: /teaching/
-title: teaching
-description:
-nav_order: 4
-nav: false
+redirect_to: /#teaching
+sitemap: false
 ---
-
-{% include teaching.liquid %}

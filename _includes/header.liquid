@@ -39,24 +39,14 @@
 
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          <li class="nav-item">
-            <a class="nav-link" href="{{ site.baseurl }}/#research">research</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{{ site.baseurl }}/#news">news</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/publications/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/publications/' | relative_url }}">
-              publications
-              {% if page.url contains '/publications/' %}<span class="sr-only">(current)</span>{% endif %}
-            </a>
-          </li>
-          <li class="nav-item {% if page.url contains '/cv/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/cv/' | relative_url }}">
-              cv
-              {% if page.url contains '/cv/' %}<span class="sr-only">(current)</span>{% endif %}
-            </a>
-          </li>
+          {%- comment -%} The site is a single page; these jump to its sections. {%- endcomment -%}
+          {% assign home_sections = 'about:About,news:News,publications:Publications,teaching:Teaching,talks:Talks,cv:CV,contact:Contact' | split: ',' %}
+          {% for section in home_sections %}
+            {% assign kv = section | split: ':' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ '/' | relative_url }}#{{ kv[0] }}">{{ kv[1] }}</a>
+            </li>
+          {% endfor %}
           {% if site.enable_darkmode %}
             <li class="toggle-container">
               <button id="light-toggle" title="Change theme">

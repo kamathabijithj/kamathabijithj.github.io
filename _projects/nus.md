@@ -6,6 +6,10 @@ img: assets/img/publication_preview/nus-cover.jpeg
 importance: 1
 category: unlimited sampling
 related_publications: true
+# The write-up below now lives on the Spectrum Lab site; the card links there directly
+# and /projects/nus/ redirects (jekyll-redirect-from).
+redirect: https://spectrum.ee.iisc.ac.in/articles/neuromorphic-unlimited-sampling/
+redirect_to: https://spectrum.ee.iisc.ac.in/articles/neuromorphic-unlimited-sampling/
 ---
 
 <div class="row justify-content-sm-center">
@@ -120,19 +124,3 @@ Our patented unlimited sampling hardware using simple and cost-effective compone
 
 The hardware contributions to this project are in collaboration with Shreyas, Shreyansh, Satyapreet and Dr Thakur at [NeuRonICS, Department of Electronic Systems Engineering](https://labs.dese.iisc.ac.in/neuronics/), IISc. Bengaluru.
 {: .text-justify}
-
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Redirecting...</title>
-    <meta http-equiv="refresh" content="0; url=https://spectrum-lab-iisc.github.io/blog/2024/nus/">
-    <script>
-        window.location.href = "https://spectrum-lab-iisc.github.io/blog/2024/nus/";
-    </script>
-</head>
-<body>
-    <p>If you are not redirected automatically, <a href="https://spectrum-lab-iisc.github.io/blog/2024/nus/">click here</a>.</p>
-</body>
-</html>

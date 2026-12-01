@@ -1,37 +1,41 @@
+# Courses on the homepage "Teaching" section. Add `hide: true` to keep an entry out of the site.
 - title: "E9-213 Time-Frequency Analysis"
   description:
-  semester: "2022 - 2025"
+  semester: "2021–2025"
   institution: "IISc"
   permalink: "https://spectrum-lab-iisc.github.io/teaching/e9-213-time-frequency-analysis/"
   
 - title: "E9-241o Digital Image Processing"
   description:
-  semester: "August 2022, 2023"
+  semester: "2022–2023"
   institution: "IISc"
   permalink: "https://spectrum-lab-iisc.github.io/teaching/e9-241o-digital-image-processing/"
 
 - title: "E9-310 Computational Imaging"
   description:
-  semester: "January 2023"
+  semester: "2024"
   institution: "IISc"
 
 - title: "E9-222 Signal Processing in Practice"
   description:
-  semester: "January 2023"
+  semester: "2023"
   institution: "IISc"
 
 - title: "EE143 Mathematics for Electrical Engineers"
   description:
   semester: "January 2019"
   institution: "NITK"
+  hide: true # kept for the record; not shown on the site
   
 - title: "EE343 Statistical Foundations for Electrical Engineers"
   description:
   semester: "January 2021 -- 2023"
   institution: "NITK"
+  hide: true # kept for the record; not shown on the site
   
 - title: "EE386 Digital Signal Processing Lab"
   description:
   semester: "August 2021 and 2022"
   institution: "NITK"
+  hide: true # kept for the record; not shown on the site
   permalink: "https://kamath-abhijith.gitbook.io/dsp/"

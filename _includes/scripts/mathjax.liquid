@@ -1,4 +1,13 @@
+{% comment %}
+  MathJax (~1 MB) is only loaded on pages that actually contain TeX:
+  display/inline math delimiters in the rendered content, or `math: true` in front matter.
+{% endcomment %}
 {% if site.enable_math %}
+  {% if page.math or content contains '$$' or content contains '\(' or content contains '\[' %}
+    {% assign load_mathjax = true %}
+  {% endif %}
+{% endif %}
+{% if load_mathjax %}
   <!-- MathJax -->
   <script type="text/javascript">
     window.MathJax = {
@@ -13,5 +22,4 @@
     id="MathJax-script"
     src="https://cdn.jsdelivr.net/npm/mathjax@{{ site.mathjax.version }}/es5/tex-mml-chtml.js"
   ></script>
-  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 {% endif %}

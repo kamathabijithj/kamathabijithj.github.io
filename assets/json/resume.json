@@ -22,6 +22,31 @@
       }
     ]
   },
+  "education": [
+    {
+      "institution": "Indian Institute of Science, Bengaluru",
+      "url": "https://iisc.ac.in",
+      "area": "Electrical Engineering",
+      "studyType": "PhD and M.Tech. (Res.)",
+      "startDate": "2020",
+      "endDate": "2025",
+      "courses": [
+        "Thesis: Neuromorphic Sampling — Reconstruction Techniques and Imaging Applications",
+        "Advisor: Prof. Chandra Sekhar Seelamantula"
+      ]
+    },
+    {
+      "institution": "National Institute of Technology Karnataka, Surathkal",
+      "url": "https://www.nitk.ac.in",
+      "area": "Electrical and Electronics Engineering",
+      "studyType": "Bachelor of Technology",
+      "startDate": "2015",
+      "endDate": "2019",
+      "courses": [
+        "Project: Signals, Shapes and Fourier Descriptors"
+      ]
+    }
+  ],
   "work": [
     {
       "name": "Department of Electrical Engineering, IISc.",
@@ -40,9 +65,9 @@
   ],
   "awards": [
     {
-      "title": "Prime Minister’s Research Fellowship",
-      "date": "2020",
-      "awarder": "Ministry of Education, Government of India"
+      "title": "Qualcomm Innovation Fellowship India",
+      "date": "2025",
+      "awarder": "Qualcomm India"
     },
     {
       "title": "Outstanding Teaching Assistant Award",
@@ -50,9 +75,31 @@
       "awarder": "Department of Electrical Engineering, IISc"
     },
     {
-      "title": "Qualcomm Innovation Fellowship",
-      "date": "2025",
-      "awarder": "Qualcomm India"
+      "title": "Prime Minister’s Research Fellowship",
+      "date": "2020–2025",
+      "awarder": "Ministry of Education, Government of India"
+    }
+  ],
+  "service": [
+    {
+      "title": "Reviewer for journals",
+      "detail": "IEEE Access, IEEE Comm. Lett., IEEE SPL, IEEE TASLP, Elsevier Signal Processing",
+      "date": ""
+    },
+    {
+      "title": "Reviewer for conferences",
+      "detail": "IEEE ICASSP, IEEE SPCOM, SampTA, Asilomar",
+      "date": ""
+    },
+    {
+      "title": "Vice-Chair, IEEE IISc SPS Student Chapter",
+      "detail": "",
+      "date": "2020–2021"
+    },
+    {
+      "title": "Student Branch Secretary, IEEE NITK Student Branch",
+      "detail": "",
+      "date": "2018–2019"
     }
   ]
 }

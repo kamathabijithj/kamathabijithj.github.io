@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our work on event-driven radar imaging has been accepted at [ICASSP 2026](https://2026.ieeeicassp.org)!
+Two papers accepted at [ICASSP 2026](https://2026.ieeeicassp.org): event-driven neuromorphic near-field radar imaging, and sparse recovery using tight frames and the minimax concave penalty!

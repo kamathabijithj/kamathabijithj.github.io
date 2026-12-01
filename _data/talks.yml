@@ -1,0 +1,38 @@
+# Talks and demonstrations shown in the homepage "Talks" section, in this order (keep newest first).
+# Fields: title, event, date, optional `with` (co-presenters), `slides`, `poster` (site paths or full URLs).
+- title: Biomedical Image Reconstruction in the Age of AI
+  event: Tutorial, IEEE ISBI 2027, Lausanne
+  with: J. Dong, S. Neumayer and M. Jacob
+  date: 2027-05-01
+
+- title: Event-Driven Neuromorphic Sampling and Range Estimation on Radar
+  event: Show-and-tell demonstration, IEEE ICASSP 2026, Barcelona
+  with: A. Jha, D. Balasubramanian, C. S. Seelamantula and C. S. Thakur
+  date: 2026-05-04
+
+- title: High-Dynamic-Range Imaging
+  event: Invited lecture, EE Summer School
+  date: 2025-07-11
+  slides: /assets/slides/eess-2025-neus.pdf
+
+- title: Neuromorphic Unlimited Sampling Beyond Bandlimited Signals
+  event: Show-and-tell demonstration, IEEE ICASSP 2025, Hyderabad
+  with: S. Kulur, D. Balasubramanian and C. S. Seelamantula
+  date: 2025-04-06
+
+- title: Neuromorphic Radar for Gesture Recognition
+  event: Show-and-tell demonstration, IEEE ICASSP 2025, Hyderabad
+  with: S. S. Yadav, K. S. Akash, C. S. Seelamantula and C. S. Thakur
+  date: 2025-04-06
+
+- title: Modulo Sampling Meets Neuromorphic Encoding — A Hardware Proof
+  event: Show-and-tell demonstration, IEEE ICASSP 2024, Seoul
+  with: S. Kulur, S. Anand, S. S. Yadav, C. S. Thakur and C. S. Seelamantula
+  date: 2024-04-18
+
+- title: Neuromorphic Sampling
+  event: Invited talk, Asilomar Conference on Signals, Systems, and Computers
+  with: C. S. Seelamantula
+  date: 2021-11-01
+  slides: /assets/pdf/Asilomar21_slides.pdf
+  poster: /assets/pdf/Asilomar21_poster.pdf

@@ -1,14 +1,6 @@
 ---
-layout: page
+# Merged into the single-page homepage; this URL now redirects to its section.
 permalink: /publications/
-title: publications
-nav: true
-nav_order: 2
+redirect_to: /#publications
+sitemap: false
 ---
-
-<!-- _pages/publications.md -->
-<div class="publications">
-
-{% bibliography %}
-
-</div>

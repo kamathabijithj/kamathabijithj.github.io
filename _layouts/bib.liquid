@@ -30,13 +30,26 @@
   </div>
 
   {%- assign proceedings = 'inproceedings,incollection' | split: ',' -%}
+  {%- comment -%}
+    arXiv id: our own `arxiv = {id}` field, or arXiv's BibTeX export (`eprint` + `archivePrefix = {arXiv}`),
+    so an entry pasted straight from arXiv (an @misc) renders as a preprint with an arXiv link.
+  {%- endcomment -%}
+  {%- assign arxiv_id = entry.arxiv -%}
+  {%- if arxiv_id == blank -%}
+    {%- assign archive_prefix = entry.archiveprefix | default: entry.archivePrefix | downcase -%}
+    {%- if archive_prefix == 'arxiv' -%}{%- assign arxiv_id = entry.eprint -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign is_preprint = false -%}
+  {%- if entry.type == 'unpublished' -%}{%- assign is_preprint = true -%}{%- endif -%}
+  {%- if entry.type == 'misc' and arxiv_id != blank -%}{%- assign is_preprint = true -%}{%- endif -%}
+
   {%- assign venue = '' -%}
   {%- assign extra = entry.note | strip | remove: '(' | remove: ')' -%}
   {%- if entry.type == 'article' -%}
     {%- assign venue = entry.journal -%}
   {%- elsif proceedings contains entry.type -%}
     {%- assign venue = entry.booktitle | remove_first: 'Proc. ' -%}
-  {%- elsif entry.type == 'unpublished' -%}
+  {%- elsif is_preprint -%}
     {%- assign venue = 'arXiv preprint' -%}
   {%- elsif entry.type == 'phdthesis' or entry.type == 'mastersthesis' -%}
     {%- assign venue = entry.school -%}
@@ -64,9 +77,12 @@
     {%- elsif entry.doi -%}
       <a href="https://doi.org/{{ entry.doi }}">DOI</a>
     {%- elsif entry.url -%}
-      <a href="{{ entry.url }}">HTML</a>
+      {%- comment -%} an arXiv `url` would only duplicate the arXiv link below {%- endcomment -%}
+      {%- unless arxiv_id != blank and entry.url contains 'arxiv.org' -%}
+        <a href="{{ entry.url }}">HTML</a>
+      {%- endunless -%}
     {%- endif -%}
-    {%- if entry.arxiv -%}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{%- endif -%}
+    {%- if arxiv_id != blank -%}<a href="https://arxiv.org/abs/{{ arxiv_id }}">arXiv</a>{%- endif -%}
     {%- if entry.article -%}<a href="{{ entry.article }}">Article</a>{%- endif -%}
     {%- comment -%} Files: a full URL, or a filename in assets/pdf/ {%- endcomment -%}
     {%- if entry.pdf -%}
